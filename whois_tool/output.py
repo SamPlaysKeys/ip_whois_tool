@@ -68,20 +68,20 @@ def render_console(results: List[WhoisResult], verbose: bool = False) -> None:
         # Add row
         if verbose:
             table.add_row(
-                result.get('ip', 'Unknown'),
-                result.get('organization', 'Unknown'),
+                result.get('ip') or 'Unknown',
+                result.get('organization') or 'Unknown',
                 location,
-                result.get('asn', 'Unknown'),
-                result.get('network', 'Unknown'),
-                result.get('registered', 'Unknown'),
-                result.get('source', 'Unknown')
+                result.get('asn') or 'Unknown',
+                result.get('network') or 'Unknown',
+                result.get('registered') or 'Unknown',
+                result.get('source') or 'Unknown'
             )
         else:
             table.add_row(
-                result.get('ip', 'Unknown'),
-                result.get('organization', 'Unknown'),
+                result.get('ip') or 'Unknown',
+                result.get('organization') or 'Unknown',
                 location,
-                result.get('asn', 'Unknown')
+                result.get('asn') or 'Unknown'
             )
     
     # Print table
@@ -181,20 +181,20 @@ def write_text(results: List[WhoisResult], output_file: str) -> bool:
             
             for i, result in enumerate(results, 1):
                 f.write(f"Result {i}:\n")
-                f.write(f"  IP Address:       {result.get('ip', 'Unknown')}\n")
-                f.write(f"  Organization:     {result.get('organization', 'Unknown')}\n")
-                f.write(f"  Country:          {result.get('country', 'Unknown')}\n")
+                f.write(f"  IP Address:       {result.get('ip') or 'Unknown'}\n")
+                f.write(f"  Organization:     {result.get('organization') or 'Unknown'}\n")
+                f.write(f"  Country:          {result.get('country') or 'Unknown'}\n")
                 
                 if result.get('city'):
                     f.write(f"  City:             {result['city']}\n")
                 
-                f.write(f"  ASN:              {result.get('asn', 'Unknown')}\n")
-                f.write(f"  Network:          {result.get('network', 'Unknown')}\n")
+                f.write(f"  ASN:              {result.get('asn') or 'Unknown'}\n")
+                f.write(f"  Network:          {result.get('network') or 'Unknown'}\n")
                 
                 if result.get('registered'):
                     f.write(f"  Registration Date: {result['registered']}\n")
                 
-                f.write(f"  Source:           {result.get('source', 'Unknown')}\n")
+                f.write(f"  Source:           {result.get('source') or 'Unknown'}\n")
                 f.write("\n")
         
         logger.debug(f"Successfully wrote text file: {output_file}")
