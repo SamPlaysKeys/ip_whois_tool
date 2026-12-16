@@ -51,8 +51,10 @@ ip-whois = "whois_tool.cli:main"
 ip-lookup = "whois_tool.cli:main"
 
 [tool.setuptools]
-packages = ["whois_tool"]
 include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["whois_tool", "whois_tool.*"]
 
 [tool.setuptools.dynamic]
 version = {attr = "whois_tool.__version__"}

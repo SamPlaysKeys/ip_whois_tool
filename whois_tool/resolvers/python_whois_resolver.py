@@ -9,7 +9,10 @@ import socket
 from typing import Dict, Any, Optional
 
 import whois
-from whois.parser import PywhoisError
+try:
+    from whois.exceptions import PywhoisError  # python-whois >= 0.9.5
+except ImportError:
+    from whois.parser import PywhoisError  # older python-whois
 
 from ..util import WhoisResult
 from .base import BaseResolver
