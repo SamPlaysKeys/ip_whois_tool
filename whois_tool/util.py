@@ -197,6 +197,32 @@ def format_timestamp(timestamp: Optional[Union[str, int, float, datetime]]) -> O
         return str(timestamp) if timestamp else None
 
 
+def _extract_rdap_organization(raw_result: Dict[str, Any]) -> Optional[str]:
+    """
+    Extract the organization name from an ipwhois RDAP result.
+
+    Tries, in order: the registrant entity's contact name, the ASN
+    description, and the network name.
+    """
+    objects = raw_result.get('objects')
+    if isinstance(objects, dict):
+        for obj in objects.values():
+            if not isinstance(obj, dict) or 'registrant' not in (obj.get('roles') or []):
+                continue
+            name = extract_organization((obj.get('contact') or {}).get('name'))
+            if name:
+                return name
+
+    network = raw_result.get('network')
+    network_name = network.get('name') if isinstance(network, dict) else None
+    for value in (raw_result.get('asn_description'), network_name):
+        name = extract_organization(value)
+        if name:
+            return name
+
+    return None
+
+
 def normalize_whois_result(raw_result: Dict[str, Any], source: str) -> WhoisResult:
     """
     Normalize raw WHOIS lookup results to a consistent format.
@@ -251,7 +277,11 @@ def normalize_whois_result(raw_result: Dict[str, Any], source: str) -> WhoisResu
             if 'description' in net:
                 result['organization'] = extract_organization(net['description'])
                 break
-                
+
+    # RDAP results (ipwhois lookup_rdap) have none of the keys above
+    if not result['organization']:
+        result['organization'] = _extract_rdap_organization(raw_result)
+
     # Extract location
     if 'country' in raw_result:
         result['country'] = extract_country(raw_result['country'])
