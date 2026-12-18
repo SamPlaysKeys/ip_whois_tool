@@ -99,4 +99,4 @@ data/cache/*
 .vscode/
 *.swp
 *.swo
-
+.local/
