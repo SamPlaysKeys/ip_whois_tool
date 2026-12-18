@@ -49,6 +49,8 @@ dependencies = [
 [project.scripts]
 ip-whois = "whois_tool.cli:main"
 ip-lookup = "whois_tool.cli:main"
+# Matches the package name so `uvx`/`uv tool run <package or git URL>` work without --from
+ip-whois-tool = "whois_tool.cli:main"
 
 [tool.setuptools]
 include-package-data = true
