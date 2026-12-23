@@ -54,6 +54,9 @@ def setup_logging(verbose=False):
 def parse_args(args=None):
     """Parses command line args and returns the parsed namespace"""
     parser = argparse.ArgumentParser(
+        # Name of the command that was run, without directory or extension.
+        # Without this, Python 3.14+ on Windows shows "python.exe <full launcher path>".
+        prog=os.path.splitext(os.path.basename(sys.argv[0]))[0] or None,
         description="IP WHOIS Lookup Tool - Look up WHOIS information for IP addresses",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter
     )
