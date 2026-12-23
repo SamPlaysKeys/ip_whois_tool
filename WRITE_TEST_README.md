@@ -1,0 +1,1 @@
+Dropped Python 3.8 support. The minimum supported version is now Python 3.9, and Python 3.8 is no longer tested in CI. Python 3.8 can still work if you pin python-whois==0.9.5, the last release that supports it.
