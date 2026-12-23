@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Dropped support for Python 3.8; the minimum supported version is now Python 3.9. Python 3.8 remains usable with `python-whois==0.9.5`, the last release compatible with it.
+- Removed Python 3.8 from the Windows and Ubuntu CI test matrices.
+
 ### Planned
 - Add IPv6 specific handling improvements
 - Add geolocation visualization
@@ -37,4 +41,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Notes
 - This is the initial release with core functionality
 - Feedback and bug reports are welcome
-
