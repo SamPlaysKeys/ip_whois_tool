@@ -31,7 +31,9 @@ After installation, you can use either the `ip-whois` or `ip-lookup` command. Bo
 
 ### Prerequisites
 
-- Python 3.8 or higher
+- Python 3.9 or higher
+
+  > **Note on Python 3.8:** Support for 3.8 has been dropped (and it is no longer tested in CI). It can still work if you pin `python-whois==0.9.5`, the last release that supports Python 3.8; newer `python-whois` releases use syntax that fails on 3.8.
 - System whois command (optional, for system resolver)
 
 ### Installation Steps

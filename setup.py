@@ -50,7 +50,6 @@ setup(
         'Operating System :: OS Independent',
         'Programming Language :: Python',
         'Programming Language :: Python :: 3',
-        'Programming Language :: Python :: 3.8',
         'Programming Language :: Python :: 3.9',
         'Programming Language :: Python :: 3.10',
         'Programming Language :: Python :: 3.11',
@@ -59,7 +58,7 @@ setup(
         'Topic :: System :: Systems Administration',
         'Topic :: Utilities',
     ],
-    python_requires='>=3.8',
+    python_requires='>=3.9',
     keywords='whois, ip, networking, rdap, dns',
     project_urls={
         'Bug Reports': 'https://github.com/yourusername/ip_whois_tool/issues',
@@ -80,4 +79,3 @@ setup(
         ('share/ip_whois_tool/data/logs', []),
     ],
 )
-
